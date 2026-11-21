@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+releases/
+current
+current.next
+playwright-report/
+test-results/
+data/
+outputs/

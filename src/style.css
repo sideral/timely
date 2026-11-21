@@ -1,0 +1,538 @@
+:root {
+  color-scheme: dark;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  background: #111315;
+  color: #e7e9e7;
+  scroll-snap-type: y mandatory;
+  --line: #2b302e;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #111315;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #9fc5ac;
+  outline-offset: 4px;
+}
+.slide {
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: 20px;
+}
+.timer-slide {
+  display: grid;
+  place-items: center;
+}
+.timer-content {
+  --timer-size: clamp(44px, 9vw, 144px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 100%;
+}
+.clock {
+  display: flex;
+  align-items: baseline;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: var(--timer-size);
+  font-weight: 300;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.clock b {
+  font-weight: 300;
+  color: #535b56;
+}
+.timer-clock {
+  position: relative;
+}
+.timer-project {
+  position: absolute;
+  top: calc(100% + 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(220px, 55vw);
+}
+.project-select .mantine-Input-input {
+  background: #181c19;
+  border-color: var(--line);
+}
+.project-select .mantine-Input-input:focus {
+  border-color: #6b8d75;
+}
+.project-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.project-option-text {
+  overflow-wrap: anywhere;
+}
+.clock-seconds {
+  color: #919b94;
+}
+.timer-toggle.mantine-ActionIcon-root {
+  width: var(--timer-size);
+  height: var(--timer-size);
+  flex-shrink: 0;
+  background: #b9d5c1;
+  color: #16241c;
+  border: 1px solid transparent;
+}
+.timer-toggle.mantine-ActionIcon-root:hover {
+  background: #cde4d3;
+}
+.timer-toggle.is-running.mantine-ActionIcon-root {
+  background: #252b28;
+  color: #dfb8b0;
+  border-color: #3e4942;
+}
+.timer-toggle.is-running.mantine-ActionIcon-root:hover {
+  background: #343a36;
+}
+.timer-toggle svg {
+  width: 35%;
+  height: 35%;
+}
+.timer-toggle:not(.is-running) svg {
+  transform: translateX(2px);
+}
+.timer-toggle:disabled {
+  opacity: 0.35;
+}
+.calendar-slide {
+  padding: clamp(24px, 5vh, 56px) clamp(24px, 6vw, 96px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.calendar-toolbar,
+.reports-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.calendar-date {
+  width: 135px;
+}
+.calendar-date button {
+  font-size: 15px;
+  font-weight: 500;
+}
+.calendar-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.calendar-body .mantine-WeekView-weekView,
+.calendar-body .mantine-DayView-dayView,
+.calendar-body .mantine-MonthView-monthView {
+  --week-view-border-color: #2b302e;
+  --day-view-border-color: #2b302e;
+  --month-view-border-color: #2b302e;
+}
+.calendar-body .mantine-Schedule-root {
+  min-height: 0;
+}
+.calendar-body .mantine-WeekView-weekViewSlotLabel,
+.calendar-body .mantine-DayView-dayViewSlotLabel {
+  font-size: 11px;
+  line-height: 1;
+  padding-block: 2px;
+}
+.calendar-body .mantine-WeekView-weekViewDaySlot,
+.calendar-body .mantine-DayView-dayViewSlot {
+  padding-block: 0;
+}
+.calendar-body .mantine-Schedule-event,
+.calendar-body .mantine-DayView-event,
+.calendar-body .mantine-WeekView-event {
+  border-radius: 4px;
+}
+.reports-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  padding: 28px max(24px, calc((100vw - 960px) / 2));
+}
+.activity-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #181c19;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+.activity-chart-container {
+  min-width: 0;
+  width: 100%;
+}
+.activity-matrix {
+  padding-bottom: 4px;
+}
+.activity-matrix svg {
+  display: block;
+  max-width: none;
+}
+.activity-year {
+  width: 55px;
+}
+.activity-year button {
+  text-align: right;
+  font-size: 13px;
+  color: #939e96;
+}
+.activity-card .reports-toolbar {
+  flex-direction: row;
+  align-items: center;
+}
+.mantine-MatrixChart-cell {
+  outline: none;
+}
+.mantine-MatrixChart-cell:focus-visible {
+  stroke: #b9d5c1;
+  stroke-width: 2px;
+}
+.backup-actions {
+  flex-shrink: 0;
+}
+.global-alert {
+  position: fixed;
+  z-index: 400;
+  top: 16px;
+  right: 16px;
+  max-width: min(500px, calc(100vw - 32px));
+  box-shadow: 0 8px 30px #0003;
+}
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 400;
+  background: #26382d;
+  color: #d4e6d9;
+  border: 1px solid #405848;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 90vw;
+  width: max-content;
+}
+.mantine-Modal-title {
+  font-weight: 500;
+  font-size: 20px;
+}
+.mantine-SegmentedControl-label {
+  font-size: 13px;
+}
+.boot-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  color: #a9b3ac;
+}
+.sync-status {
+  position: fixed;
+  z-index: 390;
+  top: calc(env(safe-area-inset-top) + 8px);
+  right: calc(env(safe-area-inset-right) + 12px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #a9b3ac;
+  background: #1b201d;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.sync-status.is-offline {
+  color: #e8c28f;
+}
+.sync-spin {
+  animation: sync-spin 1s linear infinite;
+}
+@keyframes sync-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.conflict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tab-bar {
+  display: none;
+}
+@media (max-width: 700px) {
+  :root {
+    --tab-bar-height: 56px;
+    --safe-top: env(safe-area-inset-top);
+    --safe-right: env(safe-area-inset-right);
+    --safe-bottom: env(safe-area-inset-bottom);
+    --safe-left: env(safe-area-inset-left);
+    scroll-snap-type: none;
+    overscroll-behavior: none;
+  }
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+  main[data-tab="timer"] .slide:not(.timer-slide),
+  main[data-tab="calendar"] .slide:not(.calendar-slide),
+  main[data-tab="reports"] .slide:not(.reports-slide) {
+    display: none;
+  }
+  .slide {
+    height: calc(100dvh - var(--tab-bar-height) - var(--safe-bottom));
+    padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + 12px) 12px
+      calc(var(--safe-left) + 12px);
+    overflow: hidden;
+  }
+  .tab-bar {
+    position: fixed;
+    z-index: 200;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: calc(var(--tab-bar-height) + var(--safe-bottom));
+    padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
+    background: #151917;
+    border-top: 1px solid var(--line);
+  }
+  .tab-bar button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 44px;
+    padding: 0;
+    font: inherit;
+    font-size: 11px;
+    color: #89938c;
+    background: none;
+    border: 0;
+    touch-action: manipulation;
+  }
+  .tab-bar button[aria-current="page"] {
+    color: #b9d5c1;
+  }
+  .tab-bar button:focus-visible {
+    outline-offset: -4px;
+  }
+  .tab-running {
+    position: absolute;
+    top: 8px;
+    left: calc(50% + 12px);
+    width: 8px;
+    height: 8px;
+    background: #dfb8b0;
+    border-radius: 50%;
+  }
+  /* iOS zooms the page when a focused field is under 16px. */
+  input,
+  select,
+  textarea,
+  .mantine-Input-input {
+    font-size: 16px !important;
+  }
+  .mantine-Modal-content {
+    padding-bottom: var(--safe-bottom);
+  }
+  .mantine-Modal-header {
+    padding-top: calc(var(--safe-top) + 12px);
+  }
+  .mantine-Modal-close {
+    width: 44px;
+    height: 44px;
+  }
+  .mantine-Modal-body .mantine-Button-root {
+    min-height: 44px;
+  }
+  .global-alert {
+    top: calc(var(--safe-top) + 8px);
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+  .toast {
+    bottom: calc(var(--tab-bar-height) + var(--safe-bottom) + 12px);
+  }
+  .timer-slide {
+    place-items: center;
+  }
+  .timer-content {
+    --timer-size: clamp(56px, 17vw, 76px);
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+  }
+  .timer-toggle.mantine-ActionIcon-root {
+    width: 112px;
+    height: 112px;
+    order: 2;
+  }
+  .timer-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+  }
+  .timer-project {
+    position: static;
+    transform: none;
+    width: min(320px, 100%);
+  }
+  .project-select .mantine-Input-input {
+    min-height: 44px;
+  }
+  .calendar-slide {
+    padding: calc(var(--safe-top) + 10px) calc(var(--safe-right) + 10px) 8px
+      calc(var(--safe-left) + 10px);
+    gap: 8px;
+  }
+  .calendar-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .calendar-toolbar .mantine-ActionIcon-root {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+  .calendar-toolbar .mantine-Button-root {
+    height: 40px;
+  }
+  .calendar-date {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .calendar-actions .mantine-SegmentedControl-label {
+    padding-block: 8px;
+  }
+  .calendar-body {
+    overflow: hidden;
+  }
+  .calendar-body .mantine-WeekView-weekViewWeekLabel {
+    display: none;
+  }
+  .calendar-body .mantine-WeekView-weekViewDayLabel {
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+    padding-inline: 0;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .calendar-body .mantine-WeekView-weekViewSlotLabel {
+    font-size: 10px;
+    padding-inline: 2px;
+  }
+  .calendar-body .mantine-WeekView-weekViewDaySlot {
+    min-width: 0;
+  }
+  .calendar-body .mantine-WeekView-weekViewRoot [class*="TimeBubble"] {
+    padding-inline: 2px;
+    font-size: 9px;
+  }
+  .calendar-body .mantine-WeekView-weekViewRoot [data-event-id] {
+    font-size: 9px;
+    line-height: 1.15;
+    overflow: hidden;
+  }
+  .calendar-navigation,
+  .calendar-actions {
+    width: 100%;
+  }
+  .calendar-navigation {
+    justify-content: space-between;
+  }
+  .calendar-actions .mantine-SegmentedControl-root {
+    flex: 1;
+  }
+  .calendar-body .mantine-MobileMonthView-mobileMonthView {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .calendar-body .mantine-MobileMonthView-mobileMonthViewEventsList {
+    overflow: auto;
+    min-height: 80px;
+  }
+  .reports-slide {
+    padding: calc(var(--safe-top) + 16px) calc(var(--safe-right) + 12px) 12px
+      calc(var(--safe-left) + 12px);
+    gap: 16px;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+  .activity-card {
+    padding: 16px 12px;
+    gap: 22px;
+    flex-shrink: 0;
+  }
+  .activity-card .mantine-SegmentedControl-root {
+    flex: 1;
+  }
+  .backup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .backup-actions .mantine-Button-root {
+    width: 100%;
+    min-height: 44px;
+  }
+  .sign-out {
+    grid-column: 1 / -1;
+  }
+  .activity-card .reports-toolbar {
+    gap: 8px;
+  }
+  .activity-card .mantine-SegmentedControl-label {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .backup-actions .mantine-Button-root {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
