@@ -13,6 +13,7 @@ import {
   activityMatrix,
   projectColor,
   projectColorShade,
+  daySegments,
 } from "./domain.js";
 const span = (id, start, end) => ({
   id,
@@ -260,5 +261,36 @@ test("activity year boundaries split overnight time and preserve leap days", () 
     activityMatrix([], 2024, "day").cells.filter((c) => c.value !== null)
       .length,
     366,
+  );
+});
+test("daySegments splits a long span at each Bogotá midnight", () => {
+  const segments = daySegments(
+    "2026-12-15T15:22:46.517Z",
+    "2026-12-17T19:05:33.338Z",
+  ).map((s) => ({
+    date: s.date,
+    start: new Date(s.start).toISOString(),
+    end: new Date(s.end).toISOString(),
+  }));
+  assert.deepEqual(segments, [
+    {
+      date: "2026-12-15",
+      start: "2026-12-15T15:22:46.517Z",
+      end: "2026-12-16T05:00:00.000Z",
+    },
+    {
+      date: "2026-12-16",
+      start: "2026-12-16T05:00:00.000Z",
+      end: "2026-12-17T05:00:00.000Z",
+    },
+    {
+      date: "2026-12-17",
+      start: "2026-12-17T05:00:00.000Z",
+      end: "2026-12-17T19:05:33.338Z",
+    },
+  ]);
+  assert.equal(
+    daySegments("2026-12-14T20:57:27.000Z", "2026-12-15T00:00:00.000Z").length,
+    1,
   );
 });

@@ -128,9 +128,13 @@ export function CalendarScreen({
 }) {
   const { ref, height } = useElementSize();
   const editEvent = (event) => {
-    const span = data.spans.find((s) => s.id === event.id);
+    const id = event.payload?.spanId ?? event.id;
+    const span = data.spans.find((s) => s.id === id);
     if (span) openEditor(span);
   };
+  // The running timer and pieces of spans crossing midnight are edited in the form.
+  const movable = (event) =>
+    event.payload?.spanId !== -1 && !event.payload?.split;
   const weekHeaderHeight = 48;
   // Mantine sizes a full hour. Reserve the weekday header and borders,
   // then fit all 24 hours into the available calendar height.
@@ -251,8 +255,8 @@ export function CalendarScreen({
             onViewChange={setView}
             events={events}
             withEventsDragAndDrop
-            canDragEvent={(event) => event.id !== -1}
-            canResizeEvent={(event) => event.id !== -1}
+            canDragEvent={movable}
+            canResizeEvent={movable}
             withEventResize
             withDragSlotSelect
             preventEventOverlap

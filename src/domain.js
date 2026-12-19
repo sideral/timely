@@ -69,6 +69,19 @@ export function fromLocal(value) {
 }
 export const dayStart = (date) => Date.parse(`${date}T00:00:00-05:00`);
 export const addDays = (date, count) => dateKey(dayStart(date) + count * DAY);
+// Split an instant range at Bogotá midnights so each piece stays within one day.
+export function daySegments(start, end) {
+  const segments = [];
+  let from = Date.parse(start);
+  const to = Date.parse(end);
+  while (from < to) {
+    const date = dateKey(from);
+    const until = Math.min(to, dayStart(addDays(date, 1)));
+    segments.push({ date, start: from, end: until });
+    from = until;
+  }
+  return segments;
+}
 export const intersects = (span, start, end) =>
   Date.parse(span.start) < end && Date.parse(span.end) > start;
 export const hours = (milliseconds) => Math.round(milliseconds / 900000) / 4;

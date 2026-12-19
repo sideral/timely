@@ -25,6 +25,7 @@ import "@mantine/charts/styles.css";
 import "./style.css";
 import {
   dateKey,
+  daySegments,
   durationLabel,
   localStamp,
   fromLocal,
@@ -318,23 +319,52 @@ function App() {
         ? durationLabel(ms).replace("h ", ":").replace("m", "")
         : durationLabel(ms);
     const separator = compact ? " " : " · ";
-    const saved = data.spans.map((s) => ({
-      id: s.id,
-      start: localStamp(s.start),
-      end: localStamp(s.end),
-      title: `${label(Date.parse(s.end) - Date.parse(s.start))}${s.project ? `${separator}${s.project}` : ""}`,
-      color: s.project ? colorFor(s.project) : "forest.3",
-      variant: "filled",
-    }));
+    // Mantine only draws same-day events on the time grid and moves anything
+    // crossing midnight to the hidden all-day row. Show one piece per Bogotá
+    // day instead, each labelled with that day's share of the span.
+    const toEvents = (id, start, end, suffix, rest) => {
+      const parts = daySegments(start, end);
+      return parts.map((part) => ({
+        id: parts.length > 1 ? `${id}/${part.date}` : id,
+        start: localStamp(part.start),
+        // A full 00:00–24:00 piece counts as all-day in Mantine, so end it
+        // just before midnight to keep it on the grid.
+        end:
+          part.end - part.start >= 86400000
+            ? `${part.date} 23:59:59.999`
+            : localStamp(part.end),
+        title: `${label(part.end - part.start)}${suffix}`,
+        payload: { spanId: id, split: parts.length > 1 },
+        ...rest,
+      }));
+    };
+    const saved = data.spans.flatMap((s) =>
+      toEvents(
+        s.id,
+        s.start,
+        s.end,
+        s.project ? `${separator}${s.project}` : "",
+        {
+          color: s.project ? colorFor(s.project) : "forest.3",
+          variant: "filled",
+        },
+      ),
+    );
     if (activeMinuteEnd)
-      saved.push({
-        id: -1,
-        start: localStamp(data.active),
-        end: localStamp(activeMinuteEnd),
-        title: `${label(Date.parse(activeMinuteEnd) - Date.parse(data.active))}${separator}Running${data.selectedProject ? `${separator}${data.selectedProject}` : ""}`,
-        color: data.selectedProject ? colorFor(data.selectedProject) : "teal",
-        variant: data.selectedProject ? "filled" : "light",
-      });
+      saved.push(
+        ...toEvents(
+          -1,
+          data.active,
+          activeMinuteEnd,
+          `${separator}Running${data.selectedProject ? `${separator}${data.selectedProject}` : ""}`,
+          {
+            color: data.selectedProject
+              ? colorFor(data.selectedProject)
+              : "teal",
+            variant: data.selectedProject ? "filled" : "light",
+          },
+        ),
+      );
     return saved;
   }, [
     data.spans,
